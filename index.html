@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pâte à pizza maison – Farine 00</title>
+  <style>
+    :root {
+      --cream: #fff7e8;
+      --tomato: #b83224;
+      --basil: #2f7d44;
+      --dough: #f5c66b;
+      --dark: #2a170e;
+      --card: rgba(255, 250, 238, 0.92);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--dark);
+      background:
+        linear-gradient(rgba(0,0,0,0.18), rgba(0,0,0,0.25)),
+        url("pizza-background.png") center / cover fixed no-repeat;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 48px 20px 28px;
+      text-align: center;
+      color: white;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.45);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 6vw, 4.5rem);
+      letter-spacing: -0.04em;
+    }
+
+    header p {
+      margin: 12px auto 0;
+      max-width: 760px;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      line-height: 1.5;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 28px));
+      margin: 0 auto 50px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    section {
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 28px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.22);
+      padding: 26px;
+    }
+
+    .full { grid-column: 1 / -1; }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.55rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    ul, ol {
+      margin: 0;
+      padding-left: 1.3rem;
+      line-height: 1.8;
+    }
+
+    li strong { color: var(--tomato); }
+
+    .calculator {
+      display: grid;
+      gap: 16px;
+    }
+
+    label {
+      font-weight: 800;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2px solid #e2c89c;
+      font-size: 1.08rem;
+      background: white;
+      color: var(--dark);
+    }
+
+    .result {
+      background: linear-gradient(135deg, #fff1c8, #ffe2bb);
+      border: 2px dashed #c17b2b;
+      border-radius: 22px;
+      padding: 18px;
+      font-size: 1.08rem;
+      line-height: 1.6;
+    }
+
+    .result strong {
+      color: var(--tomato);
+      font-size: 1.25rem;
+    }
+
+    .ingredients-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 10px;
+    }
+
+    .ingredient {
+      background: white;
+      border-radius: 18px;
+      padding: 14px;
+      border: 1px solid #eed9b2;
+    }
+
+    .ingredient span {
+      display: block;
+      font-weight: 900;
+      color: var(--tomato);
+      font-size: 1.12rem;
+    }
+
+    .note {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: #eef8ef;
+      border-left: 6px solid var(--basil);
+      border-radius: 16px;
+      line-height: 1.55;
+    }
+
+    footer {
+      text-align: center;
+      color: white;
+      padding: 18px 10px 35px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.55);
+      font-weight: 700;
+    }
+
+    @media (max-width: 820px) {
+      main { grid-template-columns: 1fr; }
+      .ingredients-grid { grid-template-columns: 1fr; }
+      section { padding: 20px; border-radius: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🍕 Pâte à pizza maison</h1>
+    <p>Une recette fidèle aux informations reçues : farine Caputo type 00, levure fraîche, sucre, œufs, huile et épices italiennes.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>🧾 Recette de base</h2>
+      <div class="ingredients-grid" id="ingredients"></div>
+      <div class="note">
+        La recette de base donne environ <strong>4 pizzas moyennes</strong>. Le calculateur ajuste automatiquement les quantités.
+      </div>
+    </section>
+
+    <section class="calculator">
+      <h2>🧮 Calculateur de pizzas</h2>
+      <div>
+        <label for="pizzas">Nombre de pizzas désirées</label>
+        <input id="pizzas" type="number" min="1" step="1" value="4" />
+      </div>
+      <div class="result" id="result"></div>
+    </section>
+
+    <section class="full">
+      <h2>👨‍🍳 Préparation</h2>
+      <ol>
+        <li>Mélanger la levure fraîche avec l’eau tiède et le sucre. Laisser reposer 5 à 10 minutes, jusqu’à ce que le mélange commence à mousser.</li>
+        <li>Ajouter les œufs et l’huile, puis mélanger.</li>
+        <li>Incorporer graduellement la farine Caputo type 00 et les épices italiennes.</li>
+        <li>Pétrir environ 8 à 10 minutes, jusqu’à l’obtention d’une pâte souple et élastique.</li>
+        <li>Couvrir et laisser lever dans un endroit tiède de 1 à 2 heures, ou jusqu’à ce que la pâte double de volume.</li>
+        <li>Diviser la pâte selon le nombre de pizzas souhaitées, étendre, garnir et cuire à température élevée, environ 450 à 500 °F.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    Recette reconstruite à partir des indications originales.
+  </footer>
+
+  <script>
+    const basePizzas = 4;
+    const ingredients = [
+      { name: "Farine Caputo type 00", qty: 4, unit: "tasses" },
+      { name: "Eau", qty: 2, unit: "tasses" },
+      { name: "Levure fraîche", qty: 2, unit: "c. à soupe" },
+      { name: "Sucre, cassonade ou sirop d’érable", qty: 2, unit: "c. à soupe" },
+      { name: "Œufs", qty: 2, unit: "" },
+      { name: "Huile", qty: 2, unit: "c. à soupe" },
+      { name: "Épices italiennes", qty: null, unit: "au goût" }
+    ];
+
+    const ingredientsBox = document.getElementById("ingredients");
+    const result = document.getElementById("result");
+    const pizzasInput = document.getElementById("pizzas");
+
+    function formatNumber(value) {
+      if (value === null) return "";
+      const rounded = Math.round(value * 100) / 100;
+      return Number.isInteger(rounded) ? rounded.toString() : rounded.toString().replace(".", ",");
+    }
+
+    function unitLabel(qty, unit) {
+      if (!unit) return "";
+      if (qty <= 1 && unit === "tasses") return "tasse";
+      return unit;
+    }
+
+    function renderBaseIngredients() {
+      ingredientsBox.innerHTML = ingredients.map(item => {
+        const amount = item.qty === null
+          ? item.unit
+          : `${formatNumber(item.qty)} ${unitLabel(item.qty, item.unit)}`;
+        return `<div class="ingredient"><span>${amount}</span>${item.name}</div>`;
+      }).join("");
+    }
+
+    function updateCalculator() {
+      const pizzas = Math.max(1, parseInt(pizzasInput.value || "1", 10));
+      pizzasInput.value = pizzas;
+      const ratio = pizzas / basePizzas;
+
+      const lines = ingredients.map(item => {
+        if (item.qty === null) return `<li><strong>${item.name}</strong> : ${item.unit}</li>`;
+        const adjusted = item.qty * ratio;
+        return `<li><strong>${item.name}</strong> : ${formatNumber(adjusted)} ${unitLabel(adjusted, item.unit)}</li>`;
+      }).join("");
+
+      result.innerHTML = `
+        <div>Pour <strong>${pizzas} pizza${pizzas > 1 ? "s" : ""}</strong>, utilise :</div>
+        <ul>${lines}</ul>
+      `;
+    }
+
+    renderBaseIngredients();
+    updateCalculator();
+    pizzasInput.addEventListener("input", updateCalculator);
+  </script>
+</body>
+</html>
